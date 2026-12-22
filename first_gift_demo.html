@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111629">
+<title>FIRST GIFT — Demo</title>
+<style>
+:root{--bg:#111629;--panel:#1b2340;--panel2:#222c4c;--text:#f7f7ff;--muted:#aeb6d4;--purple:#8e7bff;--cyan:#6bd8ef;--line:#354064}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#29345e 0,#111629 42%);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer}.app{max-width:520px;min-height:100vh;margin:auto;padding:18px 16px 100px}
+header{display:flex;align-items:center;justify-content:space-between;padding:8px 2px 20px}
+.brand{font-size:21px;font-weight:950;letter-spacing:1.4px}.brand span{color:var(--purple)}
+.live{font-size:10px;color:#a8f4d0;background:#173c3b;border:1px solid #28665d;padding:7px 10px;border-radius:20px;letter-spacing:.7px}
+.page{display:none;animation:fade .22s ease}.page.active{display:block}@keyframes fade{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:none}}
+.eyebrow{font-size:10px;color:var(--cyan);font-weight:850;letter-spacing:1.5px}
+h1{font-size:30px;line-height:1.12;margin:9px 0}h2{font-size:22px;margin:0}h3{font-size:17px;margin:0}
+p{color:var(--muted);line-height:1.5}.hero{padding:23px;border:1px solid #454c7b;border-radius:25px;background:linear-gradient(140deg,#34305f,#1d4260);box-shadow:0 15px 35px #080b1b66}
+.hero p{font-size:13px;max-width:330px}.hero-art{font-size:65px;text-align:right;margin-top:-5px;filter:drop-shadow(0 8px 10px #0006)}
+.primary,.secondary{border:0;border-radius:13px;padding:13px 16px;font-weight:850;color:white;background:linear-gradient(100deg,#a18aff,#6655dc);box-shadow:0 7px 18px #6655dc33}
+.secondary{background:#2b3558;border:1px solid #48547d;box-shadow:none}.full{width:100%}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:25px 2px 12px;gap:12px}.section-head small{color:var(--muted);font-size:10px}
+.quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.tile,.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px}.tile b{display:block;margin:7px 0 3px}.tile small{color:var(--muted);font-size:11px}
+.rocket-card{margin-top:16px;padding:18px;border-radius:22px;background:linear-gradient(130deg,#292653,#21476b);border:1px solid #7166bd;box-shadow:0 10px 28px #080b1b66}
+.rocket-card p{font-size:12px;margin:7px 0 14px}.rocket-open{width:100%;border:0;border-radius:12px;padding:14px;background:linear-gradient(100deg,#a18aff,#6856df);color:white;font-weight:900}
+.notice{font-size:11px;color:#aeb6d4;background:#171e35;border:1px solid #303a5d;border-radius:12px;padding:11px;line-height:1.45}
+.flight-multiplier{text-align:center;font-size:43px;font-weight:950;color:#fff;text-shadow:0 0 22px #8b75ff;padding:13px}
+.flight-stage{position:relative;height:290px;overflow:hidden;border-radius:20px;background:radial-gradient(ellipse at 50% 100%,#33335d,#1b2038 65%,#15192b);border:1px solid #41496c}
+.stars{position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#9be9ff 1px,transparent 1.5px);background-size:61px 67px,93px 89px;background-position:5px 12px,31px 43px;opacity:.45}
+.flight-character{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);font-size:70px;white-space:nowrap;filter:drop-shadow(0 8px 8px #0008);z-index:2}
+.flight-character.flying{animation:bunnyFly 3.2s ease-in-out forwards}
+.flight-character.landing{animation:bunnyLand 2.8s ease-in forwards}
+.parachute{position:absolute;left:50%;bottom:128px;transform:translateX(-50%);font-size:58px;opacity:0;z-index:1}
+.parachute.open{opacity:1;animation:parachuteFloat 2.8s ease-in-out}
+@keyframes bunnyFly{0%{bottom:15px;transform:translateX(-50%) rotate(-5deg)}30%{bottom:85px;transform:translateX(-45%) rotate(5deg)}65%{bottom:155px;transform:translateX(-55%) rotate(-4deg)}100%{bottom:195px;transform:translateX(-50%) rotate(3deg)}}
+@keyframes bunnyLand{0%{bottom:195px;transform:translateX(-50%)}100%{bottom:10px;transform:translateX(-50%)}}
+@keyframes parachuteFloat{0%{transform:translate(-50%,0)}50%{transform:translate(-43%,12px)}100%{transform:translate(-50%,0)}}
+.flight-controls{display:flex;gap:9px;margin:12px 0}.flight-controls button{flex:1}
+.flight-history{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.flight-history span{background:#292d49;border:1px solid #4a5073;padding:7px 10px;border-radius:10px;font-size:11px}
+.flight-row{display:flex;justify-content:space-between;background:#222943;border:1px solid #3b4263;padding:11px;border-radius:12px;margin-top:8px;font-size:12px}
+.item{display:flex;align-items:center;gap:12px;margin-top:9px}.item .emoji{font-size:27px}.item div:nth-child(2){flex:1}.item small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.task{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px}.task button{padding:9px 12px;font-size:11px}
+.stat{font-size:25px;font-weight:900;margin-top:6px}.profile-head{display:flex;align-items:center;gap:13px}.avatar{width:52px;height:52px;border-radius:17px;background:#34305f;display:grid;place-items:center;font-size:27px}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#141b30ee;backdrop-filter:blur(16px);border-top:1px solid #303a5d;z-index:5}
+nav button{background:transparent;border:0;color:#9da8c8;font-size:10px;padding:7px 2px;border-radius:11px}nav button span{display:block;font-size:19px;margin-bottom:3px}nav button.active{background:#2b3155;color:white}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#f5f3ff;color:#17172a;padding:11px 16px;border-radius:12px;font-size:12px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}.toast.show{opacity:1}
+@media(min-width:600px){body{padding:20px 0}.app{border:1px solid #283251;border-radius:25px;min-height:calc(100vh - 40px);background:#111629}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand">FIRST <span>GIFT</span></div><div class="live">● DEMO VERSION</div></header>
+
+<section class="page active" id="home">
+  <div class="hero"><div class="eyebrow">WELCOME TO FIRST GIFT</div><h1>Мир маленьких<br>приключений ✨</h1><p>Открывай коллекцию, выполняй задания и запускай весёлые демо-анимации.</p><div class="hero-art">🎁🌙</div></div>
+  <div class="quick-grid">
+    <div class="tile"><div>🎨</div><b>Коллекция</b><small>Твои виртуальные предметы</small></div>
+    <div class="tile"><div>⭐</div><b>Задания</b><small>Простые активности</small></div>
+  </div>
+  <div class="rocket-card"><div class="eyebrow">NEW MINI GAME</div><h3>🐰 BUNNY FLIGHT</h3><p>Зайчик на морковке отправляется в космическое путешествие. Только анимация и виртуальные результаты!</p><button class="rocket-open" onclick="go('rocket')">🚀 ОТКРЫТЬ ROCKET</button></div>
+  <div class="section-head"><h3>Подборка FIRST GIFT</h3><small>DEMO ITEMS</small></div>
+  <div class="panel"><div class="item"><div class="emoji">🎁</div><div><b>Таинственный подарок</b><small>Демо-предмет коллекции</small></div><span>✨</span></div><div class="item"><div class="emoji">🌟</div><div><b>Звёздный значок</b><small>Виртуальная награда</small></div><span>⭐</span></div></div>
+</section>
+
+<section class="page" id="rocket">
+  <div class="section-head"><h3>🐰 BUNNY FLIGHT</h3><small>DEMO GAME</small></div>
+  <button class="secondary full" onclick="go('home')">← На главную</button>
+  <div class="flight-multiplier" id="flightNumber">1.00x</div>
+  <div class="flight-stage"><div class="stars"></div><div class="parachute" id="parachute">🪂</div><div class="flight-character" id="bunny">🐰🥕</div></div>
+  <p class="notice" id="flightStatus">Зайчик готовится к путешествию! Нажми кнопку, чтобы запустить демо-анимацию.</p>
+  <div class="flight-controls"><button class="primary" id="flightButton" onclick="startFlight()">🐰 НАЧАТЬ ПОЛЁТ</button></div>
+  <div class="section-head"><h3>История полётов</h3><small>Только демо-результаты</small></div>
+  <div class="flight-history" id="flightHistory"><span>Пока нет полётов</span></div>
+  <div class="section-head"><h3>Участники сообщества</h3><small>Демо-персонажи</small></div>
+  <div class="flight-row"><span>🐻 Player_01</span><span>Наблюдает</span></div>
+  <div class="flight-row"><span>🦊 Player_02</span><span>Наблюдает</span></div>
+  <div class="flight-row"><span>🐼 Player_03</span><span>Наблюдает</span></div>
+  <p class="notice">Это демонстрационная мини-игра: здесь нет ставок, депозитов, денежных призов или вывода средств. Участники — вымышленные демо-персонажи.</p>
+</section>
+
+<section class="page" id="collection">
+  <div class="eyebrow">YOUR ITEMS</div><h2>🎨 Коллекция</h2><p>Собирай виртуальные предметы в демо-версии.</p>
+  <div class="panel" id="inventory"><div class="item"><div class="emoji">🎁</div><div><b>Стартовый подарок</b><small>Уже в коллекции</small></div><span>✓</span></div></div>
+</section>
+
+<section class="page" id="tasks">
+  <div class="eyebrow">SMALL ACTIVITIES</div><h2>⭐ Задания</h2><p>Выполняй задания и получай виртуальные отметки.</p>
+  <div class="panel">
+    <div class="task"><div><b>Познакомиться с FIRST GIFT</b><small>Награда: значок новичка</small></div><button class="primary" onclick="completeTask(this,'🌟 Значок новичка')">Забрать</button></div>
+    <div class="task"><div><b>Посетить Bunny Flight</b><small>Награда: звёздочка</small></div><button class="primary" onclick="completeTask(this,'⭐ Звёздочка')">Забрать</button></div>
+    <div class="task"><div><b>Открыть коллекцию</b><small>Награда: подарок</small></div><button class="primary" onclick="completeTask(this,'🎁 Подарок')">Забрать</button></div>
+  </div>
+</section>
+
+<section class="page" id="profile">
+  <div class="eyebrow">YOUR SPACE</div><h2>Профиль</h2>
+  <div class="panel profile-head"><div class="avatar">🧑‍🚀</div><div><b id="username">Гость FIRST GIFT</b><small style="display:block;color:var(--muted);margin-top:4px">Демо-профиль</small></div></div>
+  <div class="quick-grid"><div class="tile"><small>Предметы</small><div class="stat" id="itemCount">1</div></div><div class="tile"><small>Выполнено заданий</small><div class="stat" id="taskCount">0</div></div></div>
+  <p class="notice" style="margin-top:14px">Профиль демонстрационный. Данные не отправляются на сервер.</p>
+</section>
+</div>
+
+<nav>
+<button class="active" data-page="home" onclick="go('home')"><span>⌂</span>Главная</button>
+<button data-page="collection" onclick="go('collection')"><span>🎨</span>Коллекция</button>
+<button data-page="tasks" onclick="go('tasks')"><span>⭐</span>Задания</button>
+<button data-page="profile" onclick="go('profile')"><span>👤</span>Профиль</button>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+const tg=window.Telegram?.WebApp;
+if(tg){tg.ready();tg.expand();const u=tg.initDataUnsafe?.user;if(u){document.getElementById('username').textContent=[u.first_name,u.last_name].filter(Boolean).join(' ')||'Гость';}}
+let inventory=['🎁 Стартовый подарок'];let completed=0;let flightTimer=null;let flightHistory=[];let flightRunning=false;
+function go(page){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===page));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));window.scrollTo({top:0,behavior:'smooth'});}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1900);}
+function renderItems(){const box=document.getElementById('inventory');box.innerHTML=inventory.map(x=>`<div class="item"><div class="emoji">${x.split(' ')[0]}</div><div><b>${x.substring(x.indexOf(' ')+1)}</b><small>Виртуальный предмет</small></div><span>✓</span></div>`).join('');document.getElementById('itemCount').textContent=inventory.length;}
+function completeTask(button,item){if(button.disabled)return;button.disabled=true;button.textContent='Готово ✓';completed++;document.getElementById('taskCount').textContent=completed;inventory.push(item);renderItems();toast('Добавлено в демо-коллекцию!');}
+function startFlight(){
+ if(flightRunning)return;flightRunning=true;
+ const bunny=document.getElementById('bunny'),parachute=document.getElementById('parachute'),number=document.getElementById('flightNumber'),status=document.getElementById('flightStatus'),button=document.getElementById('flightButton');
+ clearInterval(flightTimer);bunny.className='flight-character';bunny.textContent='🐰🥕';parachute.className='parachute';number.textContent='1.00x';status.textContent='Зайчик взлетает!';button.disabled=true;button.textContent='🐰 ПОЛЁТ ИДЁТ...';
+ const target=2+Math.random()*8,duration=4200,start=Date.now();bunny.classList.add('flying');
+ flightTimer=setInterval(()=>{const progress=Math.min((Date.now()-start)/duration,1);const eased=1-Math.pow(1-progress,2);number.textContent=(1+(target-1)*eased).toFixed(2)+'x';
+ if(progress>=1){clearInterval(flightTimer);number.textContent=target.toFixed(2)+'x';status.textContent='Полёт завершён! Зайчик раскрывает парашют 🪂';bunny.className='flight-character landing';bunny.textContent='🐰';parachute.classList.add('open');flightHistory.unshift(target.toFixed(2)+'x');flightHistory=flightHistory.slice(0,10);document.getElementById('flightHistory').innerHTML=flightHistory.map(x=>'<span>'+x+'</span>').join('');
+ setTimeout(()=>{flightRunning=false;button.disabled=false;button.textContent='🔄 СЛЕДУЮЩИЙ ПОЛЁТ';status.textContent='Зайчик приземлился! Готов к новому путешествию.';},2800);}
+ },40);
+}
+</script>
+</body>
+</html>
